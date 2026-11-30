@@ -1,0 +1,170 @@
+{
+  "skill": "field-season-storyline",
+  "version": "0.2.0",
+  "field_id": "csb-191623004197148",
+  "grower": "iowa-grower",
+  "farm": "iowa-grower-iowa",
+  "year": 2022,
+  "location": {
+    "county": "Kossuth",
+    "state": "Iowa"
+  },
+  "cdl": {
+    "crop": "Soybeans",
+    "code": 5,
+    "pct": 100.0
+  },
+  "season": {
+    "start": "2022-04-01",
+    "end": "2022-10-31",
+    "weather_days": 214
+  },
+  "inputs": {
+    "cdl": "growers/iowa-grower/farms/iowa-grower-iowa/derived/tables/iowa_grower_iowa_cdl_2021_2025_full_composition.csv",
+    "weather": "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/weather/daily_weather.csv",
+    "sentinel_manifest": "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/manifest.json",
+    "ndvi_files": [
+      "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/2022/sentinel_20220421/sentinel_20220421_ndvi.tif",
+      "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/2022/sentinel_20220516/sentinel_20220516_ndvi.tif",
+      "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/2022/sentinel_20220620/sentinel_20220620_ndvi.tif",
+      "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/2022/sentinel_20220720/sentinel_20220720_ndvi.tif",
+      "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/2022/sentinel_20220804/sentinel_20220804_ndvi.tif",
+      "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/2022/sentinel_20220908/sentinel_20220908_ndvi.tif",
+      "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/2022/sentinel_20221023/sentinel_20221023_ndvi.tif"
+    ]
+  },
+  "metrics": {
+    "rain_total_in": 22.34,
+    "gdd_total": 3222,
+    "hot_days": 12,
+    "max_tmax_f": 98.6,
+    "wettest_7d_in": 2.48,
+    "usable_images": 7,
+    "images_in_window": 7,
+    "longest_gap_days": 45
+  },
+  "rules": {
+    "heavy_rain_in": 1.0,
+    "dry_day_in": 0.1,
+    "dry_spell_days": 14,
+    "hot_tmax_f": 90.0,
+    "heat_spell_days": 3,
+    "cool_tmax_f": 60.0,
+    "cool_spell_days": 3,
+    "freeze_tmin_f": 32.0,
+    "ndvi_change": 0.15,
+    "ndvi_dip": 0.05,
+    "gap_days": 30,
+    "min_valid_fraction": 0.7,
+    "ndvi_correction": "s2-boa-offset-v1"
+  },
+  "warnings": [],
+  "captions": [
+    "[NDVI, Rain, Temp, GDD] NDVI rose 0.30 → 0.82 between Jun 20 and Jul 20 (30 days). Same period: 3.8 in rain, 2 hot days, 725 GDD.",
+    "[NDVI, Rain, Temp, GDD] NDVI fell 0.89 → 0.16 between Sep 8 and Oct 23 (45 days). Same period: 1.2 in rain, 1 hot day, 499 GDD.",
+    "[NDVI] Highest observed NDVI 0.92 on Aug 4; the true peak may fall between images.",
+    "[Rain] Apr 1–Oct 31 total 22.3 in (4.2 in below the 4-other-year mean). Wettest 7 days: 2.5 in ending Aug 12. Longest dry spell: 30 days under 0.1 in/day, Sep 24 to Oct 23.",
+    "[Temp] 12 days ≥90°F Apr 1–Oct 31; 0 heat spell(s).",
+    "[GDD] 3,222 GDD from Apr 1 to Oct 31 (164 GDD below the 4-other-year mean).",
+    "[NDVI data gap] Over 30 days without a usable image: May 16–Jun 20 (35 days); Aug 4–Sep 8 (35 days); Sep 8–Oct 23 (45 days).",
+    "[Crop context] Soybean water stress is most damaging from flowering through seed fill (strategy guide); this dashboard does not identify growth stages."
+  ],
+  "events": [
+    {
+      "type": "ndvi_peak_observed",
+      "panel": "ndvi",
+      "start": "2022-08-04",
+      "end": "2022-08-04",
+      "value": 0.915,
+      "text": "Highest observed NDVI 0.92 on Aug 4"
+    },
+    {
+      "type": "ndvi_largest_rise",
+      "panel": "ndvi",
+      "start": "2022-06-20",
+      "end": "2022-07-20",
+      "value": 0.519,
+      "text": "NDVI rose 0.30 → 0.82 between Jun 20 and Jul 20 (30 days)"
+    },
+    {
+      "type": "ndvi_largest_fall",
+      "panel": "ndvi",
+      "start": "2022-09-08",
+      "end": "2022-10-23",
+      "value": -0.726,
+      "text": "NDVI fell 0.89 → 0.16 between Sep 8 and Oct 23 (45 days)"
+    },
+    {
+      "type": "heavy_rain",
+      "panel": "precipitation",
+      "start": "2022-04-12",
+      "end": "2022-04-12",
+      "value": 1.13,
+      "text": "1.1 in of rain on Apr 12"
+    },
+    {
+      "type": "heavy_rain",
+      "panel": "precipitation",
+      "start": "2022-05-25",
+      "end": "2022-05-25",
+      "value": 1.01,
+      "text": "1.0 in of rain on May 25"
+    },
+    {
+      "type": "heavy_rain",
+      "panel": "precipitation",
+      "start": "2022-06-15",
+      "end": "2022-06-15",
+      "value": 1.0,
+      "text": "1.0 in of rain on Jun 15"
+    },
+    {
+      "type": "heavy_rain",
+      "panel": "precipitation",
+      "start": "2022-08-06",
+      "end": "2022-08-06",
+      "value": 1.71,
+      "text": "1.7 in of rain on Aug 6"
+    },
+    {
+      "type": "heavy_rain",
+      "panel": "precipitation",
+      "start": "2022-08-27",
+      "end": "2022-08-27",
+      "value": 1.44,
+      "text": "1.4 in of rain on Aug 27"
+    },
+    {
+      "type": "dry_spell",
+      "panel": "precipitation",
+      "start": "2022-07-09",
+      "end": "2022-07-22",
+      "value": 14.0,
+      "text": "14 days under 0.1 in/day, Jul 9 to Jul 22"
+    },
+    {
+      "type": "dry_spell",
+      "panel": "precipitation",
+      "start": "2022-09-24",
+      "end": "2022-10-23",
+      "value": 30.0,
+      "text": "30 days under 0.1 in/day, Sep 24 to Oct 23"
+    },
+    {
+      "type": "last_spring_freeze",
+      "panel": "temperature",
+      "start": "2022-04-27",
+      "end": "2022-04-27",
+      "value": 27.3,
+      "text": "Last spring freeze in the window: Apr 27 (27°F)"
+    },
+    {
+      "type": "first_fall_freeze",
+      "panel": "temperature",
+      "start": "2022-10-08",
+      "end": "2022-10-08",
+      "value": 31.08,
+      "text": "First fall freeze in the window: Oct 8 (31°F)"
+    }
+  ]
+}

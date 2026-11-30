@@ -8,6 +8,23 @@ Soil provider selection by boundary `country`:
 Per-year crop rotation/crop-type sources by country (CDL, AAFC ACI, and the
 keyless WorldCereal default-model path for every other country):
 [references/crop-rotation-sources.md](references/crop-rotation-sources.md).
+## Sentinel-2 NDVI correction (this fork)
+
+This fork corrects the pipeline's Sentinel-2 NDVI calculation by removing the processing offset where
+required. It otherwise keeps the original NDVI method. Previously generated results must be rebuilt.
+
+- **Change:** `src/scripts/lib/satellite_imagery.py` (`compute_sentinel_ndvi`) subtracts 1000 from Red
+  and NIR when the processing date ending the scene id is 2022-01-25 or later. Stored 0 (no data) is
+  excluded first, negative results become 0, and an unreadable scene id stops the run. Each NDVI file
+  is labelled `NDVI_CORRECTION` and `S2_OFFSET_SUBTRACTED_DN`.
+- **New downloads** are corrected automatically.
+- **Saved downloads:** the pipeline reuses earlier results, so recalculate them once with
+  `python src/scripts/ingest/recompute_sentinel_ndvi.py` (add `--dry-run` to report only). It rewrites
+  only Sentinel `*_ndvi.tif` files; band files and manifests are unchanged, so reruns are safe.
+- **Then rebuild** with `AG_FORCE=1`: `reporting/generate_ndvi_composites.py`,
+  `reporting/generate_ndvi_cards.py`, then the posters and farm reports that use them.
+- **Assumption:** saved Red and NIR files keep the source's stored values.
+
 ## Example renders
 
 Vision-QC'd sample figures ship under [`examples/`](examples/) — one

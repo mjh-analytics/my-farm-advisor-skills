@@ -1,0 +1,202 @@
+{
+  "skill": "field-season-storyline",
+  "version": "0.2.0",
+  "field_id": "csb-191623004197148",
+  "grower": "iowa-grower",
+  "farm": "iowa-grower-iowa",
+  "year": 2021,
+  "location": {
+    "county": "Kossuth",
+    "state": "Iowa"
+  },
+  "cdl": {
+    "crop": "Corn",
+    "code": 1,
+    "pct": 100.0
+  },
+  "season": {
+    "start": "2021-04-01",
+    "end": "2021-10-31",
+    "weather_days": 214
+  },
+  "inputs": {
+    "cdl": "growers/iowa-grower/farms/iowa-grower-iowa/derived/tables/iowa_grower_iowa_cdl_2021_2025_full_composition.csv",
+    "weather": "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/weather/daily_weather.csv",
+    "sentinel_manifest": "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/manifest.json",
+    "ndvi_files": [
+      "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/2021/sentinel_20210401/sentinel_20210401_ndvi.tif",
+      "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/2021/sentinel_20210526/sentinel_20210526_ndvi.tif",
+      "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/2021/sentinel_20210605/sentinel_20210605_ndvi.tif",
+      "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/2021/sentinel_20210720/sentinel_20210720_ndvi.tif",
+      "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/2021/sentinel_20210822/sentinel_20210822_ndvi.tif",
+      "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/2021/sentinel_20210901/sentinel_20210901_ndvi.tif",
+      "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/2021/sentinel_20211026/sentinel_20211026_ndvi.tif"
+    ]
+  },
+  "metrics": {
+    "rain_total_in": 23.28,
+    "gdd_total": 3457,
+    "hot_days": 28,
+    "max_tmax_f": 101.6,
+    "wettest_7d_in": 4.94,
+    "usable_images": 7,
+    "images_in_window": 7,
+    "longest_gap_days": 55
+  },
+  "rules": {
+    "heavy_rain_in": 1.0,
+    "dry_day_in": 0.1,
+    "dry_spell_days": 14,
+    "hot_tmax_f": 90.0,
+    "heat_spell_days": 3,
+    "cool_tmax_f": 60.0,
+    "cool_spell_days": 3,
+    "freeze_tmin_f": 32.0,
+    "ndvi_change": 0.15,
+    "ndvi_dip": 0.05,
+    "gap_days": 30,
+    "min_valid_fraction": 0.7,
+    "ndvi_correction": "s2-boa-offset-v1"
+  },
+  "warnings": [],
+  "captions": [
+    "[NDVI, Rain, Temp, GDD] NDVI rose 0.32 → 0.77 between Jun 5 and Jul 20 (45 days). Same period: 5.2 in rain, 13 hot days, 1,057 GDD.",
+    "[NDVI, Rain, Temp, GDD] NDVI fell 0.82 → 0.14 between Sep 1 and Oct 26 (55 days). Same period: 4.3 in rain, 0 hot days, 700 GDD.",
+    "[NDVI] Highest observed NDVI 0.85 on Aug 22; the true peak may fall between images.",
+    "[Rain] Apr 1–Oct 31 total 23.3 in (3.0 in below the 4-other-year mean). Wettest 7 days: 4.9 in ending Aug 29. Longest dry spell: 17 days under 0.1 in/day, Apr 8 to Apr 24.",
+    "[Temp] 28 days ≥90°F Apr 1–Oct 31; 5 heat spell(s). Longest: 7 days at or above 90°F, Jul 23 to Jul 29 (high 97°F).",
+    "[GDD] 3,457 GDD from Apr 1 to Oct 31 (130 GDD above the 4-other-year mean).",
+    "[NDVI data gap] Over 30 days without a usable image: Apr 1–May 26 (55 days); Jun 5–Jul 20 (45 days); Jul 20–Aug 22 (33 days); Sep 1–Oct 26 (55 days).",
+    "[Crop context] Peak corn water demand often occurs near tasseling and early reproduction (strategy guide); this dashboard does not identify growth stages."
+  ],
+  "events": [
+    {
+      "type": "ndvi_peak_observed",
+      "panel": "ndvi",
+      "start": "2021-08-22",
+      "end": "2021-08-22",
+      "value": 0.848,
+      "text": "Highest observed NDVI 0.85 on Aug 22"
+    },
+    {
+      "type": "ndvi_largest_rise",
+      "panel": "ndvi",
+      "start": "2021-06-05",
+      "end": "2021-07-20",
+      "value": 0.456,
+      "text": "NDVI rose 0.32 → 0.77 between Jun 5 and Jul 20 (45 days)"
+    },
+    {
+      "type": "ndvi_largest_fall",
+      "panel": "ndvi",
+      "start": "2021-09-01",
+      "end": "2021-10-26",
+      "value": -0.682,
+      "text": "NDVI fell 0.82 → 0.14 between Sep 1 and Oct 26 (55 days)"
+    },
+    {
+      "type": "heavy_rain",
+      "panel": "precipitation",
+      "start": "2021-07-14",
+      "end": "2021-07-14",
+      "value": 1.15,
+      "text": "1.2 in of rain on Jul 14"
+    },
+    {
+      "type": "heavy_rain",
+      "panel": "precipitation",
+      "start": "2021-08-27",
+      "end": "2021-08-27",
+      "value": 2.04,
+      "text": "2.0 in of rain on Aug 27"
+    },
+    {
+      "type": "dry_spell",
+      "panel": "precipitation",
+      "start": "2021-04-08",
+      "end": "2021-04-24",
+      "value": 17.0,
+      "text": "17 days under 0.1 in/day, Apr 8 to Apr 24"
+    },
+    {
+      "type": "dry_spell",
+      "panel": "precipitation",
+      "start": "2021-05-31",
+      "end": "2021-06-16",
+      "value": 17.0,
+      "text": "17 days under 0.1 in/day, May 31 to Jun 16"
+    },
+    {
+      "type": "dry_spell",
+      "panel": "precipitation",
+      "start": "2021-07-15",
+      "end": "2021-07-29",
+      "value": 15.0,
+      "text": "15 days under 0.1 in/day, Jul 15 to Jul 29"
+    },
+    {
+      "type": "dry_spell",
+      "panel": "precipitation",
+      "start": "2021-09-04",
+      "end": "2021-09-19",
+      "value": 16.0,
+      "text": "16 days under 0.1 in/day, Sep 4 to Sep 19"
+    },
+    {
+      "type": "heat_spell",
+      "panel": "temperature",
+      "start": "2021-06-08",
+      "end": "2021-06-11",
+      "value": 95.54,
+      "text": "4 days at or above 90°F, Jun 8 to Jun 11 (high 96°F)"
+    },
+    {
+      "type": "heat_spell",
+      "panel": "temperature",
+      "start": "2021-06-16",
+      "end": "2021-06-18",
+      "value": 101.62,
+      "text": "3 days at or above 90°F, Jun 16 to Jun 18 (high 102°F)"
+    },
+    {
+      "type": "heat_spell",
+      "panel": "temperature",
+      "start": "2021-07-03",
+      "end": "2021-07-06",
+      "value": 97.47,
+      "text": "4 days at or above 90°F, Jul 3 to Jul 6 (high 97°F)"
+    },
+    {
+      "type": "heat_spell",
+      "panel": "temperature",
+      "start": "2021-07-23",
+      "end": "2021-07-29",
+      "value": 97.48,
+      "text": "7 days at or above 90°F, Jul 23 to Jul 29 (high 97°F)"
+    },
+    {
+      "type": "heat_spell",
+      "panel": "temperature",
+      "start": "2021-08-17",
+      "end": "2021-08-20",
+      "value": 91.78,
+      "text": "4 days at or above 90°F, Aug 17 to Aug 20 (high 92°F)"
+    },
+    {
+      "type": "last_spring_freeze",
+      "panel": "temperature",
+      "start": "2021-04-25",
+      "end": "2021-04-25",
+      "value": 30.6,
+      "text": "Last spring freeze in the window: Apr 25 (31°F)"
+    },
+    {
+      "type": "first_fall_freeze",
+      "panel": "temperature",
+      "start": "2021-10-23",
+      "end": "2021-10-23",
+      "value": 28.96,
+      "text": "First fall freeze in the window: Oct 23 (29°F)"
+    }
+  ]
+}

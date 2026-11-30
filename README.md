@@ -511,6 +511,36 @@ geneticist — gets both without us choosing their agent harness for them.
 
 **Custom EDA skill: `field-level-eda`** ([`my-farm-advisor/eda/field-level-eda/`](my-farm-advisor/eda/field-level-eda/GUIDE.md)) runs a deterministic, static field-level analysis for one grower and a chosen set of their fields (`--grower`, `--fields`, `--exclude-fields`). It writes PNG figures, CSV tables, `findings.json` and a SHA-256 `manifest.json` for field boundaries, USDA CDL crop history and NASA POWER weather, plus a field map and scorecard, under `<runtime>/data-pipeline/shared/eda/field-level-eda/<grower>/`. A one-time report is assembled outside the skill by [`reports/build_eda_report.py`](reports/build_eda_report.py); the Assignment 2 report is in [`reports/assignment-2/`](reports/assignment-2/).
 
+**Assignment 3 skill: `field-season-storyline`** ([guide](my-farm-advisor/eda/field-season-storyline/GUIDE.md)) builds one aligned dashboard per field-year: Sentinel-2 NDVI, precipitation, temperature/extremes and cumulative growing degree days (GDD) on a shared April 1 - October 31 date axis, with event annotations and generated captions. You choose the field; there is no default.
+
+Demo field `csb-191623004197148` (Kossuth County, Iowa); 2024 soybeans was the prototype year (shortest NDVI gap).
+
+| Year | CDL crop (share of field) | Image |
+|---|---|---|
+| 2021 | Corn (100%) | [dashboard](reports/assignment-3/csb-191623004197148_2021_corn_dashboard.png) |
+| 2022 | Soybeans (100%) | [dashboard](reports/assignment-3/csb-191623004197148_2022_soybeans_dashboard.png) |
+| 2023 | Corn (99.13%) | [dashboard](reports/assignment-3/csb-191623004197148_2023_corn_dashboard.png) |
+| 2024 | Soybeans (100%) | [dashboard](reports/assignment-3/csb-191623004197148_2024_soybeans_dashboard.png) |
+| 2025 | Corn (99.13%) | [dashboard](reports/assignment-3/csb-191623004197148_2025_corn_dashboard.png) |
+
+- **Inputs (all under `data-pipeline/`):** `growers/<grower>/farms/<farm>/derived/tables/*_cdl_*_full_composition.csv`; in each field folder `weather/daily_weather.csv`, `satellite/sentinel/manifest.json` with the per-date `*_ndvi.tif` files, and `boundary/field_boundary.geojson`.
+- **Weather metrics:** daily and cumulative rain, daily high and low, cumulative GDD (base 50 F, cap 86 F) from April 1, and comparison with the other four years (not a long-term normal). Flagged events: heavy rain, dry, heat and cool spells, and spring/fall freezes; NDVI rise, fall, dip and image gaps. Rules are in the guide.
+- **Image path relative to `data-pipeline/`:** `shared/eda/field-season-storyline/iowa-grower/csb-191623004197148/csb-191623004197148_<year>_<crop>_dashboard.png`. Copies and event summaries (JSON) are in [`reports/assignment-3/`](reports/assignment-3/).
+- **Rerun** (from the repo root, in the pipeline's Python environment):
+
+  ```bash
+  export DATA_PIPELINE_DATA_ROOT=/path/to/my-farm-advisor-runtime
+  S=my-farm-advisor/eda/field-season-storyline/src/field_season_storyline.py
+  python $S --list
+  python $S --field csb-191623004197148 --all-years     # or --year 2024
+  ```
+
+- **Known data limitations:** the pipeline keeps at most one Sentinel image per month, so there are 7 from April to October for this field, with gaps up to 55 days; peaks and turning points can fall between them. Cloud classification is imperfect, and the pipeline resamples its class labels with bilinear resampling. NASA POWER weather is modeled and gridded, not measured in the field. CDL is a satellite classification. The season is a calendar window, not planting to harvest, and growth stages are not identified. Only corn and soybeans are supported. Captions describe timing and do not show cause.
+
+**NDVI correction in this fork.** This fork corrects the pipeline's Sentinel-2 NDVI calculation by removing the processing offset where required. It otherwise keeps the original NDVI method. Previously generated results must be rebuilt. Products processed from 2022-01-25 store Red and NIR with 1000 added; the upstream code did not subtract it, so on this field mid-season median NDVI read about 0.6 instead of about 0.9. To correct data downloaded earlier (no new downloads), run `python my-farm-advisor/data-pipeline/src/scripts/ingest/recompute_sentinel_ndvi.py`; see the [guide](my-farm-advisor/eda/field-season-storyline/GUIDE.md#required-offset-corrected-ndvi). The dashboard values therefore differ from outputs of the uncorrected pipeline.
+
+Rebuilt in the author's runtime on 2026-11-30: 1,220 Sentinel NDVI files (30 fields), then NDVI composites and cards, field and farm posters, and farm HTML and Markdown reports. Backups and archived copies made before the fix were not changed. Runtime data is not in this repo, so other copies of the data need the same steps ([pipeline notes](my-farm-advisor/data-pipeline/README.md#sentinel-2-ndvi-correction-this-fork)).
+
 ### 🌱 My Farm Breeding Trial Management
 
 | Area | Examples of work |

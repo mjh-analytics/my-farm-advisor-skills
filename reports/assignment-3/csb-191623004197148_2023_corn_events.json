@@ -1,0 +1,194 @@
+{
+  "skill": "field-season-storyline",
+  "version": "0.2.0",
+  "field_id": "csb-191623004197148",
+  "grower": "iowa-grower",
+  "farm": "iowa-grower-iowa",
+  "year": 2023,
+  "location": {
+    "county": "Kossuth",
+    "state": "Iowa"
+  },
+  "cdl": {
+    "crop": "Corn",
+    "code": 1,
+    "pct": 99.13
+  },
+  "season": {
+    "start": "2023-04-01",
+    "end": "2023-10-31",
+    "weather_days": 214
+  },
+  "inputs": {
+    "cdl": "growers/iowa-grower/farms/iowa-grower-iowa/derived/tables/iowa_grower_iowa_cdl_2021_2025_full_composition.csv",
+    "weather": "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/weather/daily_weather.csv",
+    "sentinel_manifest": "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/manifest.json",
+    "ndvi_files": [
+      "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/2023/sentinel_20230406/sentinel_20230406_ndvi.tif",
+      "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/2023/sentinel_20230504/sentinel_20230504_ndvi.tif",
+      "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/2023/sentinel_20230620/sentinel_20230620_ndvi.tif",
+      "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/2023/sentinel_20230710/sentinel_20230710_ndvi.tif",
+      "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/2023/sentinel_20230822/sentinel_20230822_ndvi.tif",
+      "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/2023/sentinel_20230908/sentinel_20230908_ndvi.tif",
+      "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/2023/sentinel_20231021/sentinel_20231021_ndvi.tif"
+    ]
+  },
+  "metrics": {
+    "rain_total_in": 18.0,
+    "gdd_total": 3547,
+    "hot_days": 26,
+    "max_tmax_f": 105.5,
+    "wettest_7d_in": 2.68,
+    "usable_images": 7,
+    "images_in_window": 7,
+    "longest_gap_days": 47
+  },
+  "rules": {
+    "heavy_rain_in": 1.0,
+    "dry_day_in": 0.1,
+    "dry_spell_days": 14,
+    "hot_tmax_f": 90.0,
+    "heat_spell_days": 3,
+    "cool_tmax_f": 60.0,
+    "cool_spell_days": 3,
+    "freeze_tmin_f": 32.0,
+    "ndvi_change": 0.15,
+    "ndvi_dip": 0.05,
+    "gap_days": 30,
+    "min_valid_fraction": 0.7,
+    "ndvi_correction": "s2-boa-offset-v1"
+  },
+  "warnings": [],
+  "captions": [
+    "[NDVI, Rain, Temp, GDD] NDVI rose 0.18 → 0.79 between May 4 and Jun 20 (47 days). Same period: 4.7 in rain, 0 hot days, 824 GDD.",
+    "[NDVI, Rain, Temp, GDD] NDVI fell 0.78 → 0.35 between Aug 22 and Sep 8 (17 days). Same period: 0.3 in rain, 8 hot days, 404 GDD.",
+    "[NDVI] Highest observed NDVI 0.91 on Jul 10; the true peak may fall between images.",
+    "[Rain] Apr 1–Oct 31 total 18.0 in (9.6 in below the 4-other-year mean). Wettest 7 days: 2.7 in ending May 14. Longest dry spell: 20 days under 0.1 in/day, Aug 26 to Sep 14.",
+    "[Temp] 26 days ≥90°F Apr 1–Oct 31; 3 heat spell(s). Longest: 7 days at or above 90°F, Aug 19 to Aug 25 (high 106°F).",
+    "[GDD] 3,547 GDD from Apr 1 to Oct 31 (242 GDD above the 4-other-year mean).",
+    "[NDVI data gap] Over 30 days without a usable image: May 4–Jun 20 (47 days); Jul 10–Aug 22 (43 days); Sep 8–Oct 21 (43 days).",
+    "[Crop context] Peak corn water demand often occurs near tasseling and early reproduction (strategy guide); this dashboard does not identify growth stages."
+  ],
+  "events": [
+    {
+      "type": "ndvi_peak_observed",
+      "panel": "ndvi",
+      "start": "2023-07-10",
+      "end": "2023-07-10",
+      "value": 0.91,
+      "text": "Highest observed NDVI 0.91 on Jul 10"
+    },
+    {
+      "type": "ndvi_largest_rise",
+      "panel": "ndvi",
+      "start": "2023-05-04",
+      "end": "2023-06-20",
+      "value": 0.607,
+      "text": "NDVI rose 0.18 → 0.79 between May 4 and Jun 20 (47 days)"
+    },
+    {
+      "type": "ndvi_largest_fall",
+      "panel": "ndvi",
+      "start": "2023-08-22",
+      "end": "2023-09-08",
+      "value": -0.434,
+      "text": "NDVI fell 0.78 → 0.35 between Aug 22 and Sep 8 (17 days)"
+    },
+    {
+      "type": "heavy_rain",
+      "panel": "precipitation",
+      "start": "2023-06-24",
+      "end": "2023-06-24",
+      "value": 1.34,
+      "text": "1.3 in of rain on Jun 24"
+    },
+    {
+      "type": "heavy_rain",
+      "panel": "precipitation",
+      "start": "2023-10-12",
+      "end": "2023-10-12",
+      "value": 1.07,
+      "text": "1.1 in of rain on Oct 12"
+    },
+    {
+      "type": "dry_spell",
+      "panel": "precipitation",
+      "start": "2023-04-21",
+      "end": "2023-05-04",
+      "value": 14.0,
+      "text": "14 days under 0.1 in/day, Apr 21 to May 4"
+    },
+    {
+      "type": "dry_spell",
+      "panel": "precipitation",
+      "start": "2023-05-15",
+      "end": "2023-05-29",
+      "value": 15.0,
+      "text": "15 days under 0.1 in/day, May 15 to May 29"
+    },
+    {
+      "type": "dry_spell",
+      "panel": "precipitation",
+      "start": "2023-07-14",
+      "end": "2023-07-27",
+      "value": 14.0,
+      "text": "14 days under 0.1 in/day, Jul 14 to Jul 27"
+    },
+    {
+      "type": "dry_spell",
+      "panel": "precipitation",
+      "start": "2023-08-26",
+      "end": "2023-09-14",
+      "value": 20.0,
+      "text": "20 days under 0.1 in/day, Aug 26 to Sep 14"
+    },
+    {
+      "type": "dry_spell",
+      "panel": "precipitation",
+      "start": "2023-09-24",
+      "end": "2023-10-11",
+      "value": 18.0,
+      "text": "18 days under 0.1 in/day, Sep 24 to Oct 11"
+    },
+    {
+      "type": "heat_spell",
+      "panel": "temperature",
+      "start": "2023-07-24",
+      "end": "2023-07-28",
+      "value": 99.45,
+      "text": "5 days at or above 90°F, Jul 24 to Jul 28 (high 99°F)"
+    },
+    {
+      "type": "heat_spell",
+      "panel": "temperature",
+      "start": "2023-08-19",
+      "end": "2023-08-25",
+      "value": 105.53,
+      "text": "7 days at or above 90°F, Aug 19 to Aug 25 (high 106°F)"
+    },
+    {
+      "type": "heat_spell",
+      "panel": "temperature",
+      "start": "2023-09-01",
+      "end": "2023-09-05",
+      "value": 99.73,
+      "text": "5 days at or above 90°F, Sep 1 to Sep 5 (high 100°F)"
+    },
+    {
+      "type": "last_spring_freeze",
+      "panel": "temperature",
+      "start": "2023-04-26",
+      "end": "2023-04-26",
+      "value": 30.02,
+      "text": "Last spring freeze in the window: Apr 26 (30°F)"
+    },
+    {
+      "type": "first_fall_freeze",
+      "panel": "temperature",
+      "start": "2023-10-27",
+      "end": "2023-10-27",
+      "value": 27.37,
+      "text": "First fall freeze in the window: Oct 27 (27°F)"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "skill": "field-season-storyline",
+  "version": "0.2.0",
+  "field_id": "csb-191623004197148",
+  "grower": "iowa-grower",
+  "farm": "iowa-grower-iowa",
+  "year": 2024,
+  "location": {
+    "county": "Kossuth",
+    "state": "Iowa"
+  },
+  "cdl": {
+    "crop": "Soybeans",
+    "code": 5,
+    "pct": 100.0
+  },
+  "season": {
+    "start": "2024-04-01",
+    "end": "2024-10-31",
+    "weather_days": 214
+  },
+  "inputs": {
+    "cdl": "growers/iowa-grower/farms/iowa-grower-iowa/derived/tables/iowa_grower_iowa_cdl_2021_2025_full_composition.csv",
+    "weather": "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/weather/daily_weather.csv",
+    "sentinel_manifest": "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/manifest.json",
+    "ndvi_files": [
+      "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/2024/sentinel_20240415/sentinel_20240415_ndvi.tif",
+      "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/2024/sentinel_20240518/sentinel_20240518_ndvi.tif",
+      "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/2024/sentinel_20240614/sentinel_20240614_ndvi.tif",
+      "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/2024/sentinel_20240712/sentinel_20240712_ndvi.tif",
+      "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/2024/sentinel_20240803/sentinel_20240803_ndvi.tif",
+      "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/2024/sentinel_20240902/sentinel_20240902_ndvi.tif",
+      "growers/iowa-grower/farms/iowa-grower-iowa/fields/csb-191623004197148/satellite/sentinel/2024/sentinel_20241005/sentinel_20241005_ndvi.tif"
+    ]
+  },
+  "metrics": {
+    "rain_total_in": 30.77,
+    "gdd_total": 3322,
+    "hot_days": 1,
+    "max_tmax_f": 96.3,
+    "wettest_7d_in": 3.95,
+    "usable_images": 7,
+    "images_in_window": 7,
+    "longest_gap_days": 33
+  },
+  "rules": {
+    "heavy_rain_in": 1.0,
+    "dry_day_in": 0.1,
+    "dry_spell_days": 14,
+    "hot_tmax_f": 90.0,
+    "heat_spell_days": 3,
+    "cool_tmax_f": 60.0,
+    "cool_spell_days": 3,
+    "freeze_tmin_f": 32.0,
+    "ndvi_change": 0.15,
+    "ndvi_dip": 0.05,
+    "gap_days": 30,
+    "min_valid_fraction": 0.7,
+    "ndvi_correction": "s2-boa-offset-v1"
+  },
+  "warnings": [],
+  "captions": [
+    "[NDVI, Rain, Temp, GDD] NDVI rose 0.23 → 0.59 between Jun 14 and Jul 12 (28 days). Same period: 9.5 in rain, 0 hot days, 590 GDD.",
+    "[NDVI, Rain, Temp, GDD] NDVI fell 0.90 → 0.18 between Sep 2 and Oct 5 (33 days). Same period: 0.7 in rain, 0 hot days, 583 GDD.",
+    "[NDVI] Highest observed NDVI 0.90 on Sep 2; the true peak may fall between images.",
+    "[Rain] Apr 1–Oct 31 total 30.8 in (6.4 in above the 4-other-year mean). Wettest 7 days: 4.0 in ending Jun 22. Longest dry spell: 40 days under 0.1 in/day, Sep 20 to Oct 29.",
+    "[Temp] 1 day ≥90°F Apr 1–Oct 31; 0 heat spell(s).",
+    "[GDD] 3,322 GDD from Apr 1 to Oct 31 (39 GDD below the 4-other-year mean).",
+    "[NDVI data gap] Over 30 days without a usable image: Apr 15–May 18 (33 days); Sep 2–Oct 5 (33 days).",
+    "[Crop context] Soybean water stress is most damaging from flowering through seed fill (strategy guide); this dashboard does not identify growth stages."
+  ],
+  "events": [
+    {
+      "type": "ndvi_peak_observed",
+      "panel": "ndvi",
+      "start": "2024-09-02",
+      "end": "2024-09-02",
+      "value": 0.905,
+      "text": "Highest observed NDVI 0.90 on Sep 2"
+    },
+    {
+      "type": "ndvi_largest_rise",
+      "panel": "ndvi",
+      "start": "2024-06-14",
+      "end": "2024-07-12",
+      "value": 0.364,
+      "text": "NDVI rose 0.23 → 0.59 between Jun 14 and Jul 12 (28 days)"
+    },
+    {
+      "type": "ndvi_largest_fall",
+      "panel": "ndvi",
+      "start": "2024-09-02",
+      "end": "2024-10-05",
+      "value": -0.727,
+      "text": "NDVI fell 0.90 → 0.18 between Sep 2 and Oct 5 (33 days)"
+    },
+    {
+      "type": "heavy_rain",
+      "panel": "precipitation",
+      "start": "2024-04-16",
+      "end": "2024-04-16",
+      "value": 1.29,
+      "text": "1.3 in of rain on Apr 16"
+    },
+    {
+      "type": "heavy_rain",
+      "panel": "precipitation",
+      "start": "2024-05-21",
+      "end": "2024-05-21",
+      "value": 2.36,
+      "text": "2.4 in of rain on May 21"
+    },
+    {
+      "type": "heavy_rain",
+      "panel": "precipitation",
+      "start": "2024-06-21",
+      "end": "2024-06-21",
+      "value": 1.05,
+      "text": "1.1 in of rain on Jun 21"
+    },
+    {
+      "type": "heavy_rain",
+      "panel": "precipitation",
+      "start": "2024-06-22",
+      "end": "2024-06-22",
+      "value": 1.49,
+      "text": "1.5 in of rain on Jun 22"
+    },
+    {
+      "type": "heavy_rain",
+      "panel": "precipitation",
+      "start": "2024-06-28",
+      "end": "2024-06-28",
+      "value": 1.36,
+      "text": "1.4 in of rain on Jun 28"
+    },
+    {
+      "type": "heavy_rain",
+      "panel": "precipitation",
+      "start": "2024-07-02",
+      "end": "2024-07-02",
+      "value": 1.33,
+      "text": "1.3 in of rain on Jul 2"
+    },
+    {
+      "type": "heavy_rain",
+      "panel": "precipitation",
+      "start": "2024-10-30",
+      "end": "2024-10-30",
+      "value": 1.05,
+      "text": "1.0 in of rain on Oct 30"
+    },
+    {
+      "type": "dry_spell",
+      "panel": "precipitation",
+      "start": "2024-08-31",
+      "end": "2024-09-18",
+      "value": 19.0,
+      "text": "19 days under 0.1 in/day, Aug 31 to Sep 18"
+    },
+    {
+      "type": "dry_spell",
+      "panel": "precipitation",
+      "start": "2024-09-20",
+      "end": "2024-10-29",
+      "value": 40.0,
+      "text": "40 days under 0.1 in/day, Sep 20 to Oct 29"
+    },
+    {
+      "type": "last_spring_freeze",
+      "panel": "temperature",
+      "start": "2024-04-21",
+      "end": "2024-04-21",
+      "value": 26.62,
+      "text": "Last spring freeze in the window: Apr 21 (27°F)"
+    },
+    {
+      "type": "first_fall_freeze",
+      "panel": "temperature",
+      "start": "2024-10-16",
+      "end": "2024-10-16",
+      "value": 30.7,
+      "text": "First fall freeze in the window: Oct 16 (31°F)"
+    }
+  ]
+}

@@ -18,6 +18,12 @@ SENTINEL_COLLECTION = "sentinel-2-l2a"
 LANDSAT_COLLECTION = "landsat-c2-l2"
 SENTINEL_CLOUD_CLASSES = {3, 8, 9, 10, 11}
 LANDSAT_QA_MASK_BITS = (1, 2, 3, 4, 5)
+# FORK CORRECTION (not in the upstream borealBytes code): Sentinel-2 L2A products from
+# processing baseline 04.00, in use from 2022-01-25, store reflectance with 1000 added.
+# It must be removed from Red and NIR before NDVI, because a ratio does not cancel it.
+SENTINEL_OFFSET_FROM = "20220125"
+SENTINEL_OFFSET_DN = 1000
+SENTINEL_NDVI_CORRECTION = "s2-boa-offset-v1"
 TRANSIENT_SEARCH_STATUS_CODES = {429, 500, 502, 503, 504}
 _TOKEN_CACHE: dict[str, tuple[str, float]] = {}
 
@@ -264,12 +270,28 @@ def _read_resampled_like(
     return destination
 
 
+def sentinel_offset_dn(scene_id: str) -> int:
+    """Offset to subtract, from the processing date that ends a Sentinel-2 scene id.
+
+    The processing date is used, not the capture date: older scenes that were reprocessed
+    later carry the offset too. Raises instead of guessing when the date is unreadable.
+    """
+    stamp = str(scene_id).strip().split("_")[-1]
+    day = stamp[:8]
+    if len(stamp) != 15 or stamp[8] != "T" or not day.isdigit():
+        raise ValueError(f"cannot read the processing date from Sentinel scene id {scene_id!r}")
+    return SENTINEL_OFFSET_DN if day >= SENTINEL_OFFSET_FROM else 0
+
+
 def compute_sentinel_ndvi(
     red_path: Path,
     nir_path: Path,
     scl_path: Path | None,
     output_path: Path,
+    *,
+    scene_id: str,
 ) -> Path:
+    offset = sentinel_offset_dn(scene_id)
     with rasterio.open(red_path) as red_src:
         red = red_src.read(1).astype("float32")
     with rasterio.open(nir_path) as nir_src:
@@ -280,12 +302,20 @@ def compute_sentinel_ndvi(
         scl = _read_resampled_like(scl_path, red_path, resampling=Resampling.nearest)
         cloud_mask = np.isin(scl, list(SENTINEL_CLOUD_CLASSES))
 
+    # A stored 0 means no data; find it before subtracting so it cannot become a value.
+    has_data = (red != 0) & (nir != 0)
+    red = np.maximum(red - offset, 0)
+    nir = np.maximum(nir - offset, 0)
+
     denominator = nir + red
-    valid = np.isfinite(red) & np.isfinite(nir) & (denominator != 0) & ~cloud_mask
+    valid = has_data & np.isfinite(red) & np.isfinite(nir) & (denominator != 0) & ~cloud_mask
     ndvi = np.full(red.shape, np.nan, dtype="float32")
     ndvi[valid] = (nir[valid] - red[valid]) / denominator[valid]
     ndvi = np.clip(ndvi, -1.0, 1.0)
-    return write_single_band_raster(output_path, ndvi, red_path)
+    write_single_band_raster(output_path, ndvi, red_path)
+    with rasterio.open(output_path, "r+") as dst:
+        dst.update_tags(NDVI_CORRECTION=SENTINEL_NDVI_CORRECTION, S2_OFFSET_SUBTRACTED_DN=offset)
+    return output_path
 
 
 def compute_landsat_ndvi(

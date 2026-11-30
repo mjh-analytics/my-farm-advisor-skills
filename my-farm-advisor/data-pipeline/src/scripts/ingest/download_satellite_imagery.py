@@ -226,7 +226,9 @@ def _download_sentinel_scene(
         field_geom,
         paths["scl"],
     )
-    ndvi_path = compute_sentinel_ndvi(red_path, nir_path, scl_path, paths["ndvi"])
+    ndvi_path = compute_sentinel_ndvi(
+        red_path, nir_path, scl_path, paths["ndvi"], scene_id=str(feature.get("id", ""))
+    )
     return {
         "scene_id": feature["id"],
         "scene_date": scene_date.date().isoformat(),
